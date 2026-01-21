@@ -82,7 +82,7 @@ ros2 launch drone_rrt_controller rrt_controller.launch.py
 - Transporta mensajes entre nodos
 - El nodo SE SUSCRIBE a tópicos (para recibir)
 - El nodo PUBLICA a tópicos (para enviar)
-
+-packages-select drone_rrt_controller
 ### Analogía:
 ```
 Nodo = Persona
