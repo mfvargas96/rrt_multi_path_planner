@@ -1,0 +1,31 @@
+# ============================================================
+# RRT Realtime Configuration
+# ============================================================
+# Este archivo contiene los parámetros por defecto para el nodo RRT
+# Puedes sobrescribir estos valores en el launch file
+
+rrt_realtime_node:
+  ros__parameters:
+    # Goal position
+    goal_x: 5.0
+    goal_y: 0.0
+    goal_z: 1.5
+    
+    # RRT execution rate
+    rrt_rate_ms: 100  # Ejecutar cada 100ms
+    
+    # Safety
+    safety_margin: 0.5  # metros alrededor de obstáculos
+    
+    # RRT algorithm parameters
+    max_iterations: 1000
+    step_size: 0.4
+    goal_bias: 0.15
+    seeds_per_axis: 5
+    
+    # LIDAR processing
+    min_obstacle_points: 10
+    segmentation_threshold: 0.3
+    
+    # Output
+    waypoints_file: "/tmp/rrt_waypoints.txt"

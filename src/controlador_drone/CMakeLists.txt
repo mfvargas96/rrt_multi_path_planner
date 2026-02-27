@@ -37,4 +37,11 @@ install(TARGETS posicion_controller_node
 install(DIRECTORY include/
   DESTINATION include)
 
+# Instalar el directorio de config (YAML)
+install(
+  DIRECTORY launch 
+  DESTINATION share/${PROJECT_NAME}
+)
+
+
 ament_package()

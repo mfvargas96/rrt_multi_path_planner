@@ -7,6 +7,8 @@ from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, Opaq
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 from launch.substitutions import LaunchConfiguration
+from launch.actions import GroupAction
+from launch_ros.actions import SetRemap
 
 def get_teleop_controller(context, *_, **kwargs) -> Node:
     controller = context.launch_configurations["controller"]
@@ -77,6 +79,7 @@ def generate_launch_description():
             # Intentamos pasarlo, pero si el hijo no lo acepta, esto no basta (ver Fase 2)
             launch_arguments={'use_sim_time': use_sim_time}.items() 
         ),
+
 
         Node(
             package='joy',

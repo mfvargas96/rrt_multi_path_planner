@@ -46,6 +46,8 @@ private:
     double kp_z_;
     double max_vel_xy_;
     double max_vel_z_;
+    double kp_yaw_;
+    double max_vel_yaw_;
 };
 
 } // namespace controlador_drone

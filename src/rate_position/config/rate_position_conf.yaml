@@ -1,0 +1,59 @@
+rate_position_generator:
+  ros__parameters:
+    # Frecuencia del bucle de control (Hz)
+    update_rate_hz: 100.0
+    
+    # Configuración de la Sigmoide (Suavidad de transición)
+    sigmoid_k: 5.0
+    transition_steps: 20
+    
+    # Frame ID para la odometría de salida
+    output_frame_id: "odom"
+
+    # Tópicos
+    topics:
+      input: "/fd/ee_pose"        # Falcon
+      joy: "/joy"                 # Joystick Xbox
+      mode_switch: "/fd/button_state"
+      odometry: "/simple_drone/odom"
+      output_robot: "/rate_position"
+      output_raw: "/raw_rate_pos"
+
+
+    # NUEVA SECCIÓN: Estado Inicial
+    initial_state:
+      # Si es true, usa los valores de abajo. 
+      # Si es false, usa la posición real del robot al arrancar.
+      use_fixed_initial_pose: true 
+      x: 0.0    # x0
+      y: 0.0    # y0
+      z: 1.5    # z0
+      yaw: 0.0 # yaw0 (en radianes)
+
+    # Ganancias del Falcon (XYZ)
+    gains:
+      xyz:
+        k_a: 5.0   # Velocidad Máxima en modo Rate (m/s)
+        k_b: 5.0   # Sensibilidad de entrada (pendiente tanh)
+        k_gp: 15.5  # Ganancia de Posición (escala workspace falcon -> robot)
+      
+      yaw:
+        k_a: 3.5   # Velocidad Angular Máxima (rad/s) (~85 grados/s)
+        k_b: 0.5   # Sensibilidad del joystick
+        k_gp: 0.2  # Rango de giro en modo posición (rad)
+
+    # Indice del eje del Joystick para Yaw (0 = Left Horiz en Xbox)
+    joy_axis_yaw: 0
+
+    # --- LÍMITES DE SEGURIDAD (WORKSPACE) ---
+    # El dron no generará referencias fuera de esta caja virtual
+    workspace:
+      x:
+        min: -25.0  # metros
+        max: 25.0
+      y:
+        min: -25.0
+        max: 25.0
+      z:
+        min: 0.1   # Evitar que la referencia baje al suelo (0.0) y apague motores
+        max: 3.0   # Altura máxima del techo
